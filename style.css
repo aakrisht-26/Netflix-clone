@@ -131,6 +131,17 @@ button:hover {
   background-color: #b00610;
 }
 
+/* Shown on the Watchlist and Liked pages when the list is empty */
+.empty-list {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #aaa;
+}
+
+.empty-list a {
+  color: #e50914;
+}
+
 /* --- LOGIN PAGE --- */
 .login-page {
   display: flex;

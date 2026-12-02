@@ -11,12 +11,24 @@ const movies = [
   { title: "The Shawshank Redemption", genre: "Thriller", rating: 9.5, year: 1994, video: "assets/videos/shawshank.mp4", thumb: "assets/thumbnails/shawshank.jpg" }
 ];
 
-function renderMovies(list, containerId = "movieContainer") {
+// listKey is "watchlist" or "liked" on those pages: the matching button then removes the film.
+function renderMovies(list, containerId = "movieContainer", listKey = null) {
   const container = document.getElementById(containerId);
   if (!container) return;
   container.innerHTML = "";
 
+  if (listKey && list.length === 0) {
+    container.innerHTML = `<p class="empty-list">Nothing here yet. Add films from the <a href="main.html">home page</a>.</p>`;
+    return;
+  }
+
   list.forEach(movie => {
+    const watchlistButton = listKey === "watchlist"
+      ? `<button onclick="removeFrom('watchlist', '${movie.title}')">Remove</button>`
+      : `<button onclick="addToWatchlist('${movie.title}')">+ Watchlist</button>`;
+    const likeButton = listKey === "liked"
+      ? `<button onclick="removeFrom('liked', '${movie.title}')">Unlike</button>`
+      : `<button onclick="likeMovie('${movie.title}')">❤ Like</button>`;
     container.innerHTML += `
       <div class="movie-card">
         <img src="${movie.thumb}" alt="${movie.title}">
@@ -27,8 +39,8 @@ function renderMovies(list, containerId = "movieContainer") {
         </div>
         <div class="btn-group">
           <button onclick="playMovie('${movie.video}')">Play</button>
-          <button onclick="addToWatchlist('${movie.title}')">+ Watchlist</button>
-          <button onclick="likeMovie('${movie.title}')">❤ Like</button>
+          ${watchlistButton}
+          ${likeButton}
         </div>
       </div>
     `;
@@ -66,15 +78,22 @@ function likeMovie(title) {
   alert(`You liked ${title}!`);
 }
 
+function removeFrom(key, title) {
+  const list = (JSON.parse(localStorage.getItem(key)) || []).filter(t => t !== title);
+  localStorage.setItem(key, JSON.stringify(list));
+  if (key === "watchlist") renderWatchlist();
+  else renderLiked();
+}
+
 // Render Watchlist & Liked sections
 function renderWatchlist() {
   let watchlist = JSON.parse(localStorage.getItem("watchlist")) || [];
-  renderMovies(movies.filter(m => watchlist.includes(m.title)), "watchlistContainer");
+  renderMovies(movies.filter(m => watchlist.includes(m.title)), "watchlistContainer", "watchlist");
 }
 
 function renderLiked() {
   let liked = JSON.parse(localStorage.getItem("liked")) || [];
-  renderMovies(movies.filter(m => liked.includes(m.title)), "likedContainer");
+  renderMovies(movies.filter(m => liked.includes(m.title)), "likedContainer", "liked");
 }
 
 // Sorting & Filtering
