@@ -10,7 +10,7 @@
   <header>
     <h1 class="logo">MiniFlix</h1>
     <nav>
-      <select id="genreSelect" onchange="filterByGenre()">
+      <select id="genreSelect" onchange="applyFilters()">
         <option value="all">All Genres</option>
         <option value="Action">Action</option>
         <option value="Sci-Fi">Sci-Fi</option>
@@ -18,7 +18,7 @@
         <option value="Drama">Drama</option>
       </select>
 
-      <select id="sortSelect" onchange="sortMovies()">
+      <select id="sortSelect" onchange="applyFilters()">
         <option value="rating">Sort by Rating</option>
         <option value="year">Sort by Year</option>
       </select>

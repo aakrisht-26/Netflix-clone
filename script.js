@@ -96,16 +96,14 @@ function renderLiked() {
   renderMovies(movies.filter(m => liked.includes(m.title)), "likedContainer", "liked");
 }
 
-// Sorting & Filtering
-function sortMovies() {
-  const type = document.getElementById("sortSelect").value;
-  const sorted = [...movies].sort((a, b) => type === "rating" ? b.rating - a.rating : b.year - a.year);
-  renderMovies(sorted);
-}
-
-function filterByGenre() {
+// Filtering & Sorting: both selects apply together, so changing one keeps the other
+function applyFilters() {
   const genre = document.getElementById("genreSelect").value;
-  renderMovies(genre === "all" ? movies : movies.filter(m => m.genre === genre));
+  const type = document.getElementById("sortSelect").value;
+  const list = movies
+    .filter(m => genre === "all" || m.genre === genre)
+    .sort((a, b) => type === "rating" ? b.rating - a.rating : b.year - a.year);
+  renderMovies(list);
 }
 
 // Login & Redirect
@@ -133,7 +131,7 @@ function logout() {
 
 // Auto-render on page load
 document.addEventListener("DOMContentLoaded", () => {
-  if (document.getElementById("movieContainer")) renderMovies(movies);
+  if (document.getElementById("movieContainer")) applyFilters();
   if (document.getElementById("watchlistContainer")) renderWatchlist();
   if (document.getElementById("likedContainer")) renderLiked();
 });
