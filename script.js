@@ -35,7 +35,7 @@ function renderMovies(list, containerId = "movieContainer", listKey = null) {
         <video src="${movie.video}" muted loop preload="metadata"></video>
         <div class="movie-info">
           <h3>${movie.title}</h3>
-          <p>${movie.genre} | ⭐ ${movie.rating} | ${movie.year}</p>
+          <p>${movie.genre} | ⭐ ${movie.rating.toFixed(1)} | ${movie.year}</p>
         </div>
         <div class="btn-group">
           <button onclick="playMovie('${movie.video}')">Play</button>
