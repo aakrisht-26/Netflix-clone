@@ -1,10 +1,10 @@
 # MiniFlix
 
-MiniFlix is a Netflix-style movie browsing site built with plain HTML, CSS and JavaScript. It was built as a project in static hosting and media storage on AWS, where it ran as an Amazon S3 static website.
+MiniFlix is a Netflix-style movie browsing site built with plain HTML, CSS and JavaScript. It was built as a project in static hosting and media storage on AWS, where it ran as an Amazon S3 static website; the live demo now runs on GitHub Pages.
 
 > MiniFlix is a learning project. It is not affiliated with, endorsed by or connected to Netflix, Inc. Film titles, posters and clips belong to their respective owners and are used here only for a non-commercial demo.
 
-**Demo:** the S3 deployment is no longer online. The screenshots below show the site, and it runs locally with one command (see [Run locally](#run-locally)).
+**Live demo:** [aakrisht-26.github.io/miniflix](https://aakrisht-26.github.io/miniflix/) (enter any name, or continue as a guest)
 
 ## Features
 
@@ -17,7 +17,7 @@ MiniFlix is a Netflix-style movie browsing site built with plain HTML, CSS and J
 ## Tech stack
 
 - Frontend: HTML, CSS and JavaScript (no framework, no build step)
-- Hosting: Amazon S3 static website hosting
+- Hosting: Amazon S3 static website hosting (the original deployment); GitHub Pages (the live demo)
 - Media: MP4 clips and JPEG posters in `assets/`
 
 ## Architecture
@@ -27,13 +27,13 @@ Browser --> static files: index.html (welcome), main.html, watchlist.html, liked
 Browser --> media files: assets/videos/*.mp4 and assets/thumbnails/*.jpg
 ```
 
-There is no backend. The name, the watchlist and the likes are stored in the browser, so the same files run unchanged on S3 or from a local folder.
+There is no backend. The name, the watchlist and the likes are stored in the browser, so the same files run unchanged on S3, on GitHub Pages or from a local folder.
 
 ## Run locally
 
 ```
-git clone https://github.com/aakrisht-26/Netflix-clone.git
-cd Netflix-clone
+git clone https://github.com/aakrisht-26/miniflix.git
+cd miniflix
 python -m http.server 8000
 ```
 
