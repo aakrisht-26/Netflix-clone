@@ -1,14 +1,14 @@
 const movies = [
-  { title: "Inception", genre: "Sci-Fi", rating: 8.8, year: 2010, video: "https://miniflix-aakrisht.s3.us-east-1.amazonaws.com/Videos/inception.mp4", thumb: "https://miniflix-aakrisht.s3.us-east-1.amazonaws.com/thumbnails/inception.jpg" },
-  { title: "Interstellar", genre: "Sci-Fi", rating: 8.6, year: 2014, video: "https://miniflix-aakrisht.s3.us-east-1.amazonaws.com/Videos/interstellar.mp4", thumb: "https://miniflix-aakrisht.s3.us-east-1.amazonaws.com/thumbnails/interstellar.jpg" },
-  { title: "Pursuit of Happyness", genre: "Drama", rating: 9.0, year: 2006, video: "https://miniflix-aakrisht.s3.us-east-1.amazonaws.com/Videos/pursuit.mp4", thumb: "https://miniflix-aakrisht.s3.us-east-1.amazonaws.com/thumbnails/pursuit.jpg" },
-  { title: "Avengers: Endgame", genre: "Action", rating: 8.4, year: 2019, video: "https://miniflix-aakrisht.s3.us-east-1.amazonaws.com/Videos/endgame.mp4", thumb: "https://miniflix-aakrisht.s3.us-east-1.amazonaws.com/thumbnails/endgame.jpg" },
-  { title: "Joker", genre: "Drama", rating: 8.5, year: 2019, video: "https://miniflix-aakrisht.s3.us-east-1.amazonaws.com/Videos/joker.mp4", thumb: "https://miniflix-aakrisht.s3.us-east-1.amazonaws.com/thumbnails/joker.jpg" },
-  { title: "Dune", genre: "Sci-Fi", rating: 8.2, year: 2021, video: "https://miniflix-aakrisht.s3.us-east-1.amazonaws.com/Videos/dune.mp4", thumb: "https://miniflix-aakrisht.s3.us-east-1.amazonaws.com/thumbnails/dune.jpg" },
-  { title: "Parasite", genre: "Thriller", rating: 8.6, year: 2019, video: "https://miniflix-aakrisht.s3.us-east-1.amazonaws.com/Videos/parasite.mp4", thumb: "https://miniflix-aakrisht.s3.us-east-1.amazonaws.com/thumbnails/parasite.jpg" },
-  { title: "Gladiator", genre: "Action", rating: 8.5, year: 2000, video: "https://miniflix-aakrisht.s3.us-east-1.amazonaws.com/Videos/gladiator.mp4", thumb: "https://miniflix-aakrisht.s3.us-east-1.amazonaws.com/thumbnails/gladiator.jpg" },
-  { title: "Titanic", genre: "Drama", rating: 7.9, year: 1997, video: "https://miniflix-aakrisht.s3.us-east-1.amazonaws.com/Videos/titanic.mp4", thumb: "https://miniflix-aakrisht.s3.us-east-1.amazonaws.com/thumbnails/titanic.jpg" },
-  { title: "The Shawshank Redemption", genre: "Thriller", rating: 9.5, year: 1994, video: "https://miniflix-aakrisht.s3.us-east-1.amazonaws.com/Videos/shawshank.mp4", thumb: "https://miniflix-aakrisht.s3.us-east-1.amazonaws.com/thumbnails/shawshank.jpg" }
+  { title: "Inception", genre: "Sci-Fi", rating: 8.8, year: 2010, video: "assets/videos/inception.mp4", thumb: "assets/thumbnails/inception.jpg" },
+  { title: "Interstellar", genre: "Sci-Fi", rating: 8.6, year: 2014, video: "assets/videos/interstellar.mp4", thumb: "assets/thumbnails/interstellar.jpg" },
+  { title: "Pursuit of Happyness", genre: "Drama", rating: 9.0, year: 2006, video: "assets/videos/pursuit.mp4", thumb: "assets/thumbnails/pursuit.jpg" },
+  { title: "Avengers: Endgame", genre: "Action", rating: 8.4, year: 2019, video: "assets/videos/endgame.mp4", thumb: "assets/thumbnails/endgame.jpg" },
+  { title: "Joker", genre: "Drama", rating: 8.5, year: 2019, video: "assets/videos/joker.mp4", thumb: "assets/thumbnails/joker.jpg" },
+  { title: "Dune", genre: "Sci-Fi", rating: 8.2, year: 2021, video: "assets/videos/dune.mp4", thumb: "assets/thumbnails/dune.jpg" },
+  { title: "Parasite", genre: "Thriller", rating: 8.6, year: 2019, video: "assets/videos/parasite.mp4", thumb: "assets/thumbnails/parasite.jpg" },
+  { title: "Gladiator", genre: "Action", rating: 8.5, year: 2000, video: "assets/videos/gladiator.mp4", thumb: "assets/thumbnails/gladiator.jpg" },
+  { title: "Titanic", genre: "Drama", rating: 7.9, year: 1997, video: "assets/videos/titanic.mp4", thumb: "assets/thumbnails/titanic.jpg" },
+  { title: "The Shawshank Redemption", genre: "Thriller", rating: 9.5, year: 1994, video: "assets/videos/shawshank.mp4", thumb: "assets/thumbnails/shawshank.jpg" }
 ];
 
 function renderMovies(list, containerId = "movieContainer") {
