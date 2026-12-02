@@ -9,12 +9,12 @@
 <body class="login-page">
   <div class="login-container">
     <h1 class="logo">MiniFlix</h1>
-    <div class="login-box">
+    <form class="login-box" onsubmit="login(); return false;">
       <input type="text" id="username" placeholder="Username" required>
       <input type="password" id="password" placeholder="Password" required>
-      <button onclick="login()">Login</button>
-      <button class="guest-btn" onclick="continueAsGuest()">Continue as Guest</button>
-    </div>
+      <button type="submit">Login</button>
+      <button type="button" class="guest-btn" onclick="continueAsGuest()">Continue as Guest</button>
+    </form>
   </div>
   <script src="script.js"></script>
 </body>
