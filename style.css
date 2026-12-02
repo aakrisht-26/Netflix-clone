@@ -149,9 +149,7 @@ button:hover {
   align-items: center;
   height: 100vh;
   background-color: #000;
-  background-image: linear-gradient(to bottom, rgba(0,0,0,0.8), #000), url('thumbnails/bg.jpg');
-  background-size: cover;
-  background-position: center;
+  background-image: radial-gradient(circle at top, rgba(229,9,20,0.25), #000 60%);
 }
 
 .login-container {
@@ -176,4 +174,41 @@ button:hover {
 
 .guest-btn {
   background-color: #333;
+}
+
+/* --- SMALLER SCREENS --- */
+@media (max-width: 900px) {
+  .movie-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  header {
+    flex-wrap: wrap;
+    gap: 0.5em;
+    padding: 1em;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75em;
+  }
+
+  nav a, nav select {
+    margin-left: 0;
+  }
+
+  .movie-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5em;
+    padding: 1em;
+  }
+
+  /* no hover on touch screens, so no zoom */
+  .movie-card:hover {
+    transform: none;
+  }
 }
