@@ -4,11 +4,11 @@ MiniFlix is a Netflix-style movie browsing site built with plain HTML, CSS and J
 
 > MiniFlix is a learning project. It is not affiliated with, endorsed by or connected to Netflix, Inc. Film titles, posters and clips belong to their respective owners and are used here only for a non-commercial demo.
 
-**Live demo:** [aakrisht-26.github.io/Netflix-clone](https://aakrisht-26.github.io/Netflix-clone/) (log in with any username and password, or continue as a guest)
+**Live demo:** [aakrisht-26.github.io/Netflix-clone](https://aakrisht-26.github.io/Netflix-clone/) (enter any name, or continue as a guest)
 
 ## Features
 
-- Login page with a guest option (a mock login: any username and password work, and nothing leaves the browser)
+- Welcome page: enter a name or continue as a guest (there are no accounts or passwords, and nothing leaves the browser)
 - Home page with 10 films: hover over a card to preview its clip, and Play opens the clip in a new tab
 - Genre filter and sorting by rating or year, applied together
 - Watchlist and Liked pages, saved in the browser's localStorage, with a button to remove a film
@@ -23,11 +23,11 @@ MiniFlix is a Netflix-style movie browsing site built with plain HTML, CSS and J
 ## Architecture
 
 ```
-Browser --> static files: index.html (login), main.html, watchlist.html, liked.html, script.js, style.css
+Browser --> static files: index.html (welcome), main.html, watchlist.html, liked.html, script.js, style.css
 Browser --> media files: assets/videos/*.mp4 and assets/thumbnails/*.jpg
 ```
 
-There is no backend. The login, the watchlist and the likes are stored in the browser, so the same files run unchanged on S3, on GitHub Pages or from a local folder.
+There is no backend. The name, the watchlist and the likes are stored in the browser, so the same files run unchanged on S3, on GitHub Pages or from a local folder.
 
 ## Run locally
 
@@ -58,7 +58,7 @@ An S3 website endpoint serves plain HTTP. Putting CloudFront in front of the buc
 
 ## Limitations
 
-- The login is a mock; there is no authentication.
+- There is no authentication: the name on the welcome page only personalizes the browser session.
 - The watchlist and likes are kept per browser.
 - The film list is fixed in `script.js`.
 

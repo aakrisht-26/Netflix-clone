@@ -107,15 +107,15 @@ function applyFilters() {
 }
 
 // Login & Redirect
+// There are no accounts: the name only stays in this browser.
 function login() {
-  const user = document.getElementById("username")?.value;
-  const pass = document.getElementById("password")?.value;
+  const user = document.getElementById("username")?.value.trim();
 
-  if (user && pass) {
+  if (user) {
     localStorage.setItem("user", user);
     window.location.href = "main.html"; // redirect to main page
   } else {
-    alert("Enter username and password");
+    alert("Enter your name, or continue as a guest");
   }
 }
 

@@ -163,6 +163,13 @@ button:hover {
   display: inline-block;
 }
 
+.demo-note {
+  max-width: 20em;
+  margin: 0 auto 0.5em;
+  font-size: 0.85em;
+  color: #aaa;
+}
+
 .login-box input {
   display: block;
   margin: 1em auto;
