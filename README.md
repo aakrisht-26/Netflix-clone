@@ -1,10 +1,10 @@
 # MiniFlix
 
-MiniFlix is a Netflix-style movie browsing site built with plain HTML, CSS and JavaScript. It was built as a project in static hosting and media storage on AWS, where it ran as an Amazon S3 static website; the live demo now runs on GitHub Pages.
+MiniFlix is a Netflix-style movie browsing site built with plain HTML, CSS and JavaScript. It was built as a project in static hosting and media storage on AWS, where it ran as an Amazon S3 static website.
 
 > MiniFlix is a learning project. It is not affiliated with, endorsed by or connected to Netflix, Inc. Film titles, posters and clips belong to their respective owners and are used here only for a non-commercial demo.
 
-**Live demo:** [aakrisht-26.github.io/Netflix-clone](https://aakrisht-26.github.io/Netflix-clone/) (enter any name, or continue as a guest)
+**Demo:** the S3 deployment is no longer online. The screenshots below show the site, and it runs locally with one command (see [Run locally](#run-locally)).
 
 ## Features
 
@@ -17,7 +17,7 @@ MiniFlix is a Netflix-style movie browsing site built with plain HTML, CSS and J
 ## Tech stack
 
 - Frontend: HTML, CSS and JavaScript (no framework, no build step)
-- Hosting: Amazon S3 static website hosting (the original deployment); GitHub Pages (the current demo)
+- Hosting: Amazon S3 static website hosting
 - Media: MP4 clips and JPEG posters in `assets/`
 
 ## Architecture
@@ -27,7 +27,7 @@ Browser --> static files: index.html (welcome), main.html, watchlist.html, liked
 Browser --> media files: assets/videos/*.mp4 and assets/thumbnails/*.jpg
 ```
 
-There is no backend. The name, the watchlist and the likes are stored in the browser, so the same files run unchanged on S3, on GitHub Pages or from a local folder.
+There is no backend. The name, the watchlist and the likes are stored in the browser, so the same files run unchanged on S3 or from a local folder.
 
 ## Run locally
 
@@ -50,11 +50,11 @@ An S3 website endpoint serves plain HTTP. Putting CloudFront in front of the buc
 
 ## Screenshots
 
-<img src="https://github.com/user-attachments/assets/97a9196b-6fa7-4a96-ae0e-dc3a3c64b9e4" alt="MiniFlix login page with a guest option" width="500">
+![MiniFlix welcome page: enter a name or continue as a guest](docs/screenshots/welcome.jpg)
 
-<img src="https://github.com/user-attachments/assets/ad1b8339-b792-47f5-a929-157d16c026ae" alt="MiniFlix home page with the genre filter, the sort and the film grid">
+![MiniFlix home page with the genre filter, the sort and the film grid](docs/screenshots/home.jpg)
 
-<img src="https://github.com/user-attachments/assets/5864f404-e0e1-4fd5-a15d-87251c3f9746" alt="MiniFlix watchlist page">
+![MiniFlix watchlist page with a Remove button on each film](docs/screenshots/watchlist.jpg)
 
 ## Limitations
 
